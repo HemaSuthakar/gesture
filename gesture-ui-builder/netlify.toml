@@ -1,0 +1,63 @@
+# Gesture UI Builder - Netlify Production Configuration
+# For deployment guide, see: NETLIFY_DEPLOYMENT.md
+
+[build]
+  # Build command: install dependencies and create optimized production build
+  command = "cd client && npm install && npm run build"
+  # Publish the built React app
+  publish = "client/dist"
+  # Environment for build
+  environment = { NODE_ENV = "production" }
+  # Timeout for build (in seconds)
+  timeout = 1200
+
+[dev]
+  # Development server configuration
+  command = "cd client && npm run dev"
+  port = 3000
+  # Target port for functions
+  framework = "#custom"
+
+# Redirect all routes to index.html for React SPA
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  # Don't redirect API calls if using Netlify Functions
+  conditions = { role = "visitor" }
+
+# Error pages
+[[redirects]]
+  from = "/404"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/500"
+  to = "/500.html"
+  status = 500
+
+# Headers for security and caching
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(*), microphone=(*)"
+
+# Cache policy for static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# No cache for HTML
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Environment variables (configure in Netlify dashboard or here)
+# VITE_API_URL = https://your-backend-url.up.railway.app/api
