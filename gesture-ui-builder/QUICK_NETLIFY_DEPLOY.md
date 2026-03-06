@@ -69,6 +69,10 @@
 
 ### Configure Build Settings
 1. **Base directory**: `client`
+   > ⚠️ *Important:* when you set "Base directory" to `client`, Netlify treats
+   > that folder as the repository root during the build. It will only read
+   > configuration files (like `netlify.toml`) that live inside the base
+   > directory. A copy of `netlify.toml` has been placed in `client/` for you.
 2. **Build command**: `npm install && npm run build`
 3. **Publish directory**: `client/dist`
 4. **Click "Deploy"**

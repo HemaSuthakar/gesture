@@ -124,6 +124,11 @@ This approach preserves all features while optimizing for Netlify's serverless a
 3. **Configure Build Settings**
    - Project name: `gesture-ui-builder` (or your choice)
    - **Base directory**: `client`
+     > ⚠️ **Important:** Setting `client` as the base directory means Netlify
+     > treats that folder as the repository root for the build. Configuration
+     > files such as `netlify.toml` must therefore reside in `client/` as
+     > well. A copy of the root `netlify.toml` has already been placed there to
+     > ensure redirects/headers are applied correctly.
    - **Build command**: `npm install && npm run build`
    - **Publish directory**: `client/dist`
    - Click "Deploy"

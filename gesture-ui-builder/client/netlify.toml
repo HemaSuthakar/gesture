@@ -1,0 +1,55 @@
+# This is a copy of the root netlify.toml placed here because the Netlify site
+# is configured with "Base directory" set to "client". When a base directory is
+# specified, Netlify treats that directory as the repository root for builds, so
+# the configuration file must live inside it.
+#
+# Keep this in sync with the main netlify.toml at project root.
+
+[build]
+  command = "cd client && npm install && npm run build"
+  publish = "client/dist"
+  environment = { NODE_ENV = "production" }
+  timeout = 1200
+
+[dev]
+  command = "cd client && npm run dev"
+  port = 3000
+  framework = "#custom"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  conditions = { role = "visitor" }
+
+[[redirects]]
+  from = "/404"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/500"
+  to = "/500.html"
+  status = 500
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(*), microphone=(*)"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Environment variables can still be set in Netlify dashboard
+# VITE_API_URL = https://your-backend-url/api
